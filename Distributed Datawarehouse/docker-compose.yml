@@ -1,0 +1,32 @@
+
+services:
+  master:
+    container_name: citus_master
+    image: citusdata/citus:12.1
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: citus123
+    volumes:
+      - master_data:/var/lib/postgresql/data
+
+  worker1:
+    container_name: citus_worker1
+    image: citusdata/citus:12.1
+    environment:
+      POSTGRES_PASSWORD: citus123
+    volumes:
+      - worker1_data:/var/lib/postgresql/data
+
+  worker2:
+    container_name: citus_worker2
+    image: citusdata/citus:12.1
+    environment:
+      POSTGRES_PASSWORD: citus123
+    volumes:
+      - worker2_data:/var/lib/postgresql/data
+
+volumes:
+  master_data:
+  worker1_data:
+  worker2_data:

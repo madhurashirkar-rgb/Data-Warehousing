@@ -1,0 +1,28 @@
+﻿services:
+  source_db:
+    image: postgres:16
+    container_name: source_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: source123
+      POSTGRES_DB: source_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - source_data:/var/lib/postgresql/data
+
+  warehouse_db:
+    image: postgres:16
+    container_name: warehouse_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: dw123
+      POSTGRES_DB: warehouse_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - warehouse_data:/var/lib/postgresql/data
+
+volumes:
+  source_data:
+  warehouse_data:
