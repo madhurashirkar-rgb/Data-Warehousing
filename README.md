@@ -1,2 +1,2 @@
 # Data-Warehousing
-Traditional, Distrivuted, Realtime data Warehousing 
+Traditional, Distributed, Realtime Data Warehousing 
